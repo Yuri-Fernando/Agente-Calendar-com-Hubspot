@@ -1,6 +1,8 @@
-# Agente Calendar + HubSpot
+# 📅 Agente Calendar + HubSpot — agente de IA em n8n que conecta CRM, agenda e WhatsApp para agendamento e follow-up comercial
 
-### n8n · AI Agent · HubSpot · Google Calendar · WhatsApp · Supabase · SaaS Automation
+### n8n · AI Agent (GPT) · HubSpot · Google Calendar · WhatsApp · Supabase · Webhooks / REST API
+
+![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -14,7 +16,7 @@ A arquitetura foi desenvolvida com foco em **automação de processos comerciais
 
 ---
 
-## Sobre o Projeto
+## Descrição / Contexto
 
 O sistema conecta diferentes serviços em um fluxo único:
 
@@ -37,7 +39,7 @@ O objetivo é automatizar parte do ciclo comercial desde o gerenciamento do lead
 
 ---
 
-# Objetivo
+## 🎯 Objetivo
 
 Investigar a aplicação de **IA + automação + CRM + comunicação** em processos comerciais utilizando n8n como camada de orquestração.
 
@@ -54,7 +56,7 @@ O projeto busca automatizar:
 
 ---
 
-# Fluxo Principal
+## ⚙️ Funcionamento — Fluxo Principal
 
 ```text
 Usuário
@@ -80,9 +82,9 @@ Confirmação via WhatsApp
 
 ---
 
-# Funcionalidades
+## Funcionalidades
 
-## Gestão de Contatos
+### Gestão de Contatos
 
 O workflow utiliza o HubSpot para:
 
@@ -91,7 +93,7 @@ O workflow utiliza o HubSpot para:
 - Associar informações comerciais;
 - Atualizar o status do lead.
 
-### Operação
+#### Operação
 
 ```text
 HubSpot → Create or Update a Contact
@@ -99,7 +101,7 @@ HubSpot → Create or Update a Contact
 
 ---
 
-## Agendamento
+### Agendamento
 
 O agente utiliza o Google Calendar para:
 
@@ -112,7 +114,7 @@ O fluxo pode solicitar informações necessárias para completar o agendamento a
 
 ---
 
-## HubSpot
+### HubSpot
 
 O CRM participa de diferentes etapas do processo:
 
@@ -122,7 +124,7 @@ O CRM participa de diferentes etapas do processo:
 - Follow-up;
 - Atualização de status.
 
-### Engagement
+#### Engagement
 
 O workflow utiliza:
 
@@ -140,7 +142,7 @@ associations → contato/deal correspondente
 
 ---
 
-## WhatsApp
+### WhatsApp
 
 O WhatsApp é utilizado como canal de comunicação para:
 
@@ -152,7 +154,7 @@ O WhatsApp é utilizado como canal de comunicação para:
 
 ---
 
-## AI Agent
+### AI Agent
 
 O agente utiliza GPT para personalizar a comunicação e executar as ações definidas no workflow.
 
@@ -166,7 +168,7 @@ A camada de IA pode ser utilizada para:
 
 ---
 
-## Supabase
+### Supabase
 
 O Supabase é utilizado para armazenar:
 
@@ -177,7 +179,7 @@ O Supabase é utilizado para armazenar:
 
 ---
 
-# Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                            ┌─────────────────┐
@@ -211,7 +213,7 @@ O Supabase é utilizado para armazenar:
 
 ---
 
-# Controle de Follow-up
+## Controle de Follow-up
 
 Uma das funções importantes do projeto é controlar confirmações e follow-ups relacionados às reuniões.
 
@@ -233,7 +235,7 @@ A implementação utiliza um mecanismo de espera ou agendamento para disparar a 
 
 ---
 
-# Controle do Agente
+## Controle do Agente
 
 O workflow possui lógica para:
 
@@ -246,7 +248,7 @@ Isso permite maior controle sobre o comportamento do workflow.
 
 ---
 
-# Pós-Reunião
+## Pós-Reunião
 
 O fluxo também foi estruturado para permitir uma etapa posterior à reunião.
 
@@ -268,7 +270,7 @@ Essa camada permite evoluir o workflow para automação completa do relacionamen
 
 ---
 
-# Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 | Categoria | Tecnologias |
 |---|---|
@@ -283,29 +285,29 @@ Essa camada permite evoluir o workflow para automação completa do relacionamen
 
 ---
 
-# Casos de Uso
+## 🚀 Aplicações / Casos de Uso
 
-## Sales Automation
+### Sales Automation
 
 Automação de tarefas repetitivas no processo comercial.
 
-## AI SDR
+### AI SDR
 
 Uso de agente de IA para interagir com leads, organizar reuniões e executar follow-ups.
 
-## CRM Automation
+### CRM Automation
 
 Sincronização entre comunicação e informações comerciais no HubSpot.
 
-## Appointment Automation
+### Appointment Automation
 
 Agendamento, cancelamento, reagendamento e confirmação de reuniões.
 
-## Marketing Automation
+### Marketing Automation
 
 Personalização de mensagens e acompanhamento do lead.
 
-## SaaS
+### SaaS
 
 A arquitetura serve como base experimental para desenvolvimento de produtos SaaS de:
 
@@ -317,7 +319,7 @@ A arquitetura serve como base experimental para desenvolvimento de produtos SaaS
 
 ---
 
-# Pesquisa em n8n, SaaS e Marketing
+## 🔬 Linha de Pesquisa — n8n, SaaS e Marketing
 
 Este projeto faz parte da mesma linha de **Pesquisa e Desenvolvimento em automação inteligente** utilizada em outros experimentos com n8n.
 
@@ -361,16 +363,16 @@ Follow-up
 
 ---
 
-# Como Funciona o Agendamento no HubSpot
+## Como Funciona o Agendamento no HubSpot
 
-## 1. Criar ou atualizar contato
+### 1. Criar ou atualizar contato
 
 ```text
 HubSpot
 → Create or Update a Contact
 ```
 
-## 2. Criar Engagement
+### 2. Criar Engagement
 
 ```text
 HubSpot
@@ -385,7 +387,7 @@ timestamp → data/hora da reunião
 associations → contato/deal correspondente
 ```
 
-## 3. Confirmação
+### 3. Confirmação
 
 Após a criação do compromisso:
 
@@ -405,7 +407,7 @@ WhatsApp
 
 ---
 
-# Estrutura Conceitual
+## Estrutura Conceitual
 
 ```text
 Lead
@@ -429,7 +431,7 @@ Next Action
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 - Automação de processos comerciais;
 - Orquestração de workflows com n8n;
@@ -450,7 +452,7 @@ Next Action
 
 ---
 
-# Limitações Atuais
+## ⚠️ Limitações Atuais
 
 - Algumas integrações dependem de APIs externas;
 - A disponibilidade do workflow depende do n8n e dos serviços utilizados;
@@ -461,7 +463,15 @@ Next Action
 
 ---
 
-# Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Fluxo funcional do agente** ✅ Concluída — WhatsApp → AI Agent → Google Calendar → HubSpot (contato + engagement) → confirmação, documentado acima.
+
+**F1 — Integração completa HubSpot ↔ Calendar e aviso 24h** 🟡 Parcial — listado como evolução em Limitações e Melhorias Futuras.
+
+**F2 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias Futuras
 
 - Finalizar replicação completa do agendamento entre HubSpot e Google Calendar;
 - Concluir o aviso automático 24h antes da reunião;
@@ -482,7 +492,37 @@ Next Action
 
 ---
 
-# Status Final
+## 🖼️ Evidências
+
+Capturas de tela do workflow versionadas no repositório:
+
+<p align="center">
+<a href="Captura%20de%20tela%202025-09-02%20175954.jpg"><img src="Captura%20de%20tela%202025-09-02%20175954.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180019.jpg"><img src="Captura%20de%20tela%202025-09-02%20180019.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180046.jpg"><img src="Captura%20de%20tela%202025-09-02%20180046.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180203.jpg"><img src="Captura%20de%20tela%202025-09-02%20180203.jpg" width="420"></a>
+<br><sub>Capturas do workflow no n8n (02/09/2025).</sub>
+</p>
+
+---
+
+## ▶️ Como rodar localmente
+
+O repositório versiona a documentação e as capturas de tela do workflow; o JSON do workflow do n8n não está versionado. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de HubSpot, Google Calendar, Supabase, provedor de WhatsApp e OpenAI, montando os nós conforme o fluxo descrito em [Como Funciona o Agendamento no HubSpot](#como-funciona-o-agendamento-no-hubspot).
+
+---
+
+## 📁 Estrutura do repositório
+
+```text
+Agente-Calendar-com-Hubspot/
+├── README.md
+└── Captura de tela 2025-09-02 *.jpg   # 4 capturas do workflow no n8n
+```
+
+---
+
+## Status
 
 🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
 
@@ -494,10 +534,17 @@ As melhorias restantes estão concentradas principalmente na evolução das inte
 
 ---
 
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Generative AI · Agentic AI · Intelligent Automation · n8n · SaaS · Marketing Automation
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
