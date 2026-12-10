@@ -20,19 +20,19 @@ A arquitetura foi desenvolvida com foco em **automação de processos comerciais
 
 O sistema conecta diferentes serviços em um fluxo único:
 
-```text
-WhatsApp
-    ↓
-AI Agent / n8n
-    ↓
-┌───────────────┬───────────────┬───────────────┐
-│   HubSpot     │ Google Calendar│   Supabase    │
-│ CRM / Lead    │ Agenda         │ Dados / Logs  │
-└───────────────┴───────────────┴───────────────┘
-    ↓
-Follow-up / Confirmação
-    ↓
-WhatsApp
+```mermaid
+flowchart TB
+    wa["WhatsApp"] --> agent["AI Agent / n8n"]
+    subgraph integ["Integrações"]
+        hub["HubSpot<br/>CRM / Lead"]
+        cal["Google Calendar<br/>Agenda"]
+        sb["Supabase<br/>Dados / Logs"]
+    end
+    agent --> hub
+    agent --> cal
+    agent --> sb
+    integ --> fu["Follow-up / Confirmação"]
+    fu --> wa2["WhatsApp"]
 ```
 
 O objetivo é automatizar parte do ciclo comercial desde o gerenciamento do lead até o acompanhamento de reuniões.
@@ -58,26 +58,19 @@ O projeto busca automatizar:
 
 ## ⚙️ Funcionamento — Fluxo Principal
 
-```text
-Usuário
-   ↓
-WhatsApp
-   ↓
-AI Agent
-   ↓
-Tool de Agendamento
-   ↓
-Google Calendar
-   ↓
-HubSpot Create / Update Contact
-   ↓
-HubSpot Engagement
-   ↓
-Confirmação inicial
-   ↓
-Wait 24h
-   ↓
-Confirmação via WhatsApp
+```mermaid
+flowchart TB
+    n1["Usuário"]
+    n2["WhatsApp"]
+    n3["AI Agent"]
+    n4["Tool de Agendamento"]
+    n5["Google Calendar"]
+    n6["HubSpot Create / Update Contact"]
+    n7["HubSpot Engagement"]
+    n8["Confirmação inicial"]
+    n9["Wait 24h"]
+    n10["Confirmação via WhatsApp"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10
 ```
 
 ---
@@ -181,34 +174,19 @@ O Supabase é utilizado para armazenar:
 
 ## 🏗️ Arquitetura
 
-```text
-                           ┌─────────────────┐
-                           │    WhatsApp     │
-                           └────────┬────────┘
-                                    │
-                                    ▼
-                           ┌─────────────────┐
-                           │   n8n / Agent   │
-                           │  Orchestration  │
-                           └────────┬────────┘
-                                    │
-              ┌─────────────────────┼─────────────────────┐
-              ▼                     ▼                     ▼
-      ┌───────────────┐     ┌───────────────┐     ┌───────────────┐
-      │   HubSpot     │     │ Google        │     │   Supabase    │
-      │ CRM / Leads   │     │ Calendar      │     │ Data / Logs   │
-      └───────────────┘     └───────────────┘     └───────────────┘
-                                    │
-                                    ▼
-                           ┌─────────────────┐
-                           │ Follow-up /     │
-                           │ Confirmation    │
-                           └────────┬────────┘
-                                    │
-                                    ▼
-                           ┌─────────────────┐
-                           │    WhatsApp     │
-                           └─────────────────┘
+```mermaid
+flowchart TB
+    wa["WhatsApp"] --> orch["n8n / Agent<br/>Orchestration"]
+    subgraph integ["Integrações"]
+        hub["HubSpot<br/>CRM / Leads"]
+        cal["Google Calendar"]
+        sb["Supabase<br/>Data / Logs"]
+    end
+    orch --> hub
+    orch --> cal
+    orch --> sb
+    integ --> fu["Follow-up / Confirmation"]
+    fu --> wa2["WhatsApp"]
 ```
 
 ---
@@ -219,16 +197,14 @@ Uma das funções importantes do projeto é controlar confirmações e follow-up
 
 Exemplo de fluxo:
 
-```text
-Reunião criada
-      ↓
-Confirmação inicial
-      ↓
-Wait / Cron
-      ↓
-24 horas antes
-      ↓
-WhatsApp Reminder
+```mermaid
+flowchart LR
+    n1["Reunião criada"]
+    n2["Confirmação inicial"]
+    n3["Wait / Cron"]
+    n4["24 horas antes"]
+    n5["WhatsApp Reminder"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 A implementação utiliza um mecanismo de espera ou agendamento para disparar a confirmação próxima ao horário da reunião.
@@ -254,16 +230,14 @@ O fluxo também foi estruturado para permitir uma etapa posterior à reunião.
 
 Possível processo:
 
-```text
-Reunião
-   ↓
-Verificar status no HubSpot
-   ↓
-Atualizar para completed / done
-   ↓
-Follow-up pós-reunião
-   ↓
-Pesquisa / Próxima ação
+```mermaid
+flowchart LR
+    n1["Reunião"]
+    n2["Verificar status no HubSpot"]
+    n3["Atualizar para completed / done"]
+    n4["Follow-up pós-reunião"]
+    n5["Pesquisa / Próxima ação"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 Essa camada permite evoluir o workflow para automação completa do relacionamento após a reunião.
@@ -345,20 +319,16 @@ O objetivo é investigar como workflows podem evoluir de simples integrações e
 
 A arquitetura permite testar diferentes combinações de:
 
-```text
-Dados
-  ↓
-CRM
-  ↓
-IA
-  ↓
-Decisão
-  ↓
-Agenda
-  ↓
-Comunicação
-  ↓
-Follow-up
+```mermaid
+flowchart LR
+    n1["Dados"]
+    n2["CRM"]
+    n3["IA"]
+    n4["Decisão"]
+    n5["Agenda"]
+    n6["Comunicação"]
+    n7["Follow-up"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 ---
@@ -391,42 +361,34 @@ associations → contato/deal correspondente
 
 Após a criação do compromisso:
 
-```text
-Reunião criada
-   ↓
-Confirmação inicial
-   ↓
-Wait / Cron
-   ↓
-24h antes
-   ↓
-HTTP Request
-   ↓
-WhatsApp
+```mermaid
+flowchart TB
+    n1["Reunião criada"]
+    n2["Confirmação inicial"]
+    n3["Wait / Cron"]
+    n4["24h antes"]
+    n5["HTTP Request"]
+    n6["WhatsApp"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 ---
 
 ## Estrutura Conceitual
 
-```text
-Lead
- ↓
-AI Agent
- ↓
-CRM
- ├── HubSpot
- └── Supabase
- ↓
-Calendar
- ↓
-Meeting
- ↓
-Confirmation
- ↓
-Follow-up
- ↓
-Next Action
+```mermaid
+flowchart TB
+    lead["Lead"] --> agent["AI Agent"]
+    subgraph crm["CRM"]
+        hub["HubSpot"]
+        sb["Supabase"]
+    end
+    agent --> crm
+    crm --> cal["Calendar"]
+    cal --> meet["Meeting"]
+    meet --> conf["Confirmation"]
+    conf --> fu["Follow-up"]
+    fu --> next["Next Action"]
 ```
 
 ---
@@ -497,10 +459,10 @@ Next Action
 Capturas de tela do workflow versionadas no repositório:
 
 <p align="center">
-<a href="Captura%20de%20tela%202025-09-02%20175954.jpg"><img src="Captura%20de%20tela%202025-09-02%20175954.jpg" width="420"></a>
-<a href="Captura%20de%20tela%202025-09-02%20180019.jpg"><img src="Captura%20de%20tela%202025-09-02%20180019.jpg" width="420"></a>
-<a href="Captura%20de%20tela%202025-09-02%20180046.jpg"><img src="Captura%20de%20tela%202025-09-02%20180046.jpg" width="420"></a>
-<a href="Captura%20de%20tela%202025-09-02%20180203.jpg"><img src="Captura%20de%20tela%202025-09-02%20180203.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-09-02%20175954.jpg"><img src="Captura%20de%20tela%202025-09-02%20175954.jpg" width="49%"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180019.jpg"><img src="Captura%20de%20tela%202025-09-02%20180019.jpg" width="49%"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180046.jpg"><img src="Captura%20de%20tela%202025-09-02%20180046.jpg" width="49%"></a>
+<a href="Captura%20de%20tela%202025-09-02%20180203.jpg"><img src="Captura%20de%20tela%202025-09-02%20180203.jpg" width="49%"></a>
 <br><sub>Capturas do workflow no n8n (02/09/2025).</sub>
 </p>
 
@@ -508,7 +470,7 @@ Capturas de tela do workflow versionadas no repositório:
 
 ## ▶️ Como rodar localmente
 
-O repositório versiona a documentação e as capturas de tela do workflow; o JSON do workflow do n8n não está versionado. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de HubSpot, Google Calendar, Supabase, provedor de WhatsApp e OpenAI, montando os nós conforme o fluxo descrito em [Como Funciona o Agendamento no HubSpot](#como-funciona-o-agendamento-no-hubspot).
+Os workflows (.json) são mantidos privados por decisão do autor; este README documenta a arquitetura, o funcionamento e as evidências. Para reproduzir, é preciso uma instância do n8n e credenciais próprias de HubSpot, Google Calendar, Supabase, provedor de WhatsApp e OpenAI, montando os nós conforme o fluxo descrito em [Como Funciona o Agendamento no HubSpot](#como-funciona-o-agendamento-no-hubspot).
 
 ---
 
