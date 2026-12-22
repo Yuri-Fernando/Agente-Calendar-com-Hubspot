@@ -24,13 +24,12 @@ O sistema conecta diferentes serviços em um fluxo único:
 flowchart TB
     wa["WhatsApp"] --> agent["AI Agent / n8n"]
     subgraph integ["Integrações"]
+        direction LR
         hub["HubSpot<br/>CRM / Lead"]
         cal["Google Calendar<br/>Agenda"]
         sb["Supabase<br/>Dados / Logs"]
     end
-    agent --> hub
-    agent --> cal
-    agent --> sb
+    agent --> integ
     integ --> fu["Follow-up / Confirmação"]
     fu --> wa2["WhatsApp"]
 ```
@@ -60,17 +59,17 @@ O projeto busca automatizar:
 
 ```mermaid
 flowchart TB
-    n1["Usuário"]
-    n2["WhatsApp"]
-    n3["AI Agent"]
-    n4["Tool de Agendamento"]
-    n5["Google Calendar"]
-    n6["HubSpot Create / Update Contact"]
-    n7["HubSpot Engagement"]
-    n8["Confirmação inicial"]
-    n9["Wait 24h"]
-    n10["Confirmação via WhatsApp"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10
+    subgraph R1[" "]
+        direction LR
+        n1["Usuário"] --> n2["WhatsApp"] --> n3["AI Agent"] --> n4["Tool de Agendamento"] --> n5["Google Calendar"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n6["HubSpot Create / Update Contact"] --> n7["HubSpot Engagement"] --> n8["Confirmação inicial"] --> n9["Wait 24h"] --> n10["Confirmação via WhatsApp"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -178,13 +177,12 @@ O Supabase é utilizado para armazenar:
 flowchart TB
     wa["WhatsApp"] --> orch["n8n / Agent<br/>Orchestration"]
     subgraph integ["Integrações"]
+        direction LR
         hub["HubSpot<br/>CRM / Leads"]
         cal["Google Calendar"]
         sb["Supabase<br/>Data / Logs"]
     end
-    orch --> hub
-    orch --> cal
-    orch --> sb
+    orch --> integ
     integ --> fu["Follow-up / Confirmation"]
     fu --> wa2["WhatsApp"]
 ```
@@ -362,14 +360,8 @@ associations → contato/deal correspondente
 Após a criação do compromisso:
 
 ```mermaid
-flowchart TB
-    n1["Reunião criada"]
-    n2["Confirmação inicial"]
-    n3["Wait / Cron"]
-    n4["24h antes"]
-    n5["HTTP Request"]
-    n6["WhatsApp"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6
+flowchart LR
+    n1["Reunião criada"] --> n2["Confirmação inicial"] --> n3["Wait / Cron"] --> n4["24h antes"] --> n5["HTTP Request"] --> n6["WhatsApp"]
 ```
 
 ---
@@ -380,6 +372,7 @@ flowchart TB
 flowchart TB
     lead["Lead"] --> agent["AI Agent"]
     subgraph crm["CRM"]
+        direction LR
         hub["HubSpot"]
         sb["Supabase"]
     end
@@ -478,9 +471,11 @@ Os workflows (.json) são mantidos privados por decisão do autor; este README d
 
 ```text
 Agente-Calendar-com-Hubspot/
-├── README.md
-└── Captura de tela 2025-09-02 *.jpg   # 4 capturas do workflow no n8n
+├── Captura de tela 2025-09-02 *.jpg   # 4 capturas do workflow no n8n
+└── LICENSE · README.md
 ```
+
+Não versionado: o workflow do n8n (`.json`), credenciais de HubSpot, Google Calendar e WhatsApp e quaisquer dados de clientes — o repositório documenta o fluxo, não o distribui.
 
 ---
 
