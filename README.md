@@ -25,9 +25,7 @@ flowchart TB
     wa["WhatsApp"] --> agent["AI Agent / n8n"]
     subgraph integ["Integrações"]
         direction LR
-        hub["HubSpot<br/>CRM / Lead"]
-        cal["Google Calendar<br/>Agenda"]
-        sb["Supabase<br/>Dados / Logs"]
+        hub["HubSpot<br/>CRM / Lead"] ~~~ cal["Google Calendar<br/>Agenda"] ~~~ sb["Supabase<br/>Dados / Logs"]
     end
     agent --> integ
     integ --> fu["Follow-up / Confirmação"]
@@ -178,9 +176,7 @@ flowchart TB
     wa["WhatsApp"] --> orch["n8n / Agent<br/>Orchestration"]
     subgraph integ["Integrações"]
         direction LR
-        hub["HubSpot<br/>CRM / Leads"]
-        cal["Google Calendar"]
-        sb["Supabase<br/>Data / Logs"]
+        hub["HubSpot<br/>CRM / Leads"] ~~~ cal["Google Calendar"] ~~~ sb["Supabase<br/>Data / Logs"]
     end
     orch --> integ
     integ --> fu["Follow-up / Confirmation"]
@@ -318,15 +314,18 @@ O objetivo é investigar como workflows podem evoluir de simples integrações e
 A arquitetura permite testar diferentes combinações de:
 
 ```mermaid
-flowchart LR
-    n1["Dados"]
-    n2["CRM"]
-    n3["IA"]
-    n4["Decisão"]
-    n5["Agenda"]
-    n6["Comunicação"]
-    n7["Follow-up"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        n1["Dados"] --> n2["CRM"] --> n3["IA"] --> n4["Decisão"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["Agenda"] --> n6["Comunicação"] --> n7["Follow-up"]
+    end
+    R1 --> R2
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
 ```
 
 ---
@@ -370,18 +369,15 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    lead["Lead"] --> agent["AI Agent"]
-    subgraph crm["CRM"]
+    subgraph R1["Captação"]
         direction LR
-        hub["HubSpot"]
-        sb["Supabase"]
+        lead["Lead"] --> agent["AI Agent"] --> crm["HubSpot + Supabase<br/>CRM"] --> cal["Calendar"]
     end
-    agent --> crm
-    crm --> cal["Calendar"]
-    cal --> meet["Meeting"]
-    meet --> conf["Confirmation"]
-    conf --> fu["Follow-up"]
-    fu --> next["Next Action"]
+    subgraph R2["Acompanhamento"]
+        direction LR
+        meet["Meeting"] --> conf["Confirmation"] --> fu["Follow-up"] --> next["Next Action"]
+    end
+    R1 --> R2
 ```
 
 ---
@@ -471,7 +467,7 @@ Os workflows (.json) são mantidos privados por decisão do autor; este README d
 
 ```text
 Agente-Calendar-com-Hubspot/
-├── Captura de tela 2025-09-02 *.jpg   # 4 capturas do workflow no n8n
+├── Captura de tela 2025-09-02 *.jpg  # 4 capturas do workflow no n8n
 └── LICENSE · README.md
 ```
 
